@@ -1,16 +1,16 @@
 /*******************************************************************************
  * Size: 30 px
  * Bpp: 4
- * Opts: --bpp 4 --size 30 --font C:/Users/keqiu/myProjects/SquareLineProjects/MenuPage/assets/iconfont.ttf -o C:/Users/keqiu/myProjects/SquareLineProjects/MenuPage/assets\ui_font_iconfont30.c --format lvgl -r 0xe62b -r 0xe6e1 -r 0xe6e0 -r 0xe6eb -r 0xe615 -r 0xe622 -r 0xe60a -r 0xe69e -r 0xe630 -r 0xe655 -r 0xe603 --no-compress --no-prefilter
+ * Opts: --bpp 4 --size 30 --font C:/Users/keqiu/myProjects/SquareLineProjects/MenuPage/assets/iconfont.ttf -o C:/Users/keqiu/myProjects/SquareLineProjects/MenuPage/assets\ui_font_MPiconfont30.c --format lvgl -r 0xe62b -r 0xe6e1 -r 0xe6e0 -r 0xe6eb -r 0xe615 -r 0xe622 -r 0xe60a -r 0xe69e -r 0xe630 -r 0xe655 -r 0xe603 --no-compress --no-prefilter
  ******************************************************************************/
 
 #include "../ui.h"
 
-#ifndef UI_FONT_ICONFONT30
-#define UI_FONT_ICONFONT30 1
+#ifndef UI_FONT_MPICONFONT30
+#define UI_FONT_MPICONFONT30 1
 #endif
 
-#if UI_FONT_ICONFONT30
+#if UI_FONT_MPICONFONT30
 
 /*-----------------
  *    BITMAPS
@@ -621,9 +621,9 @@ static lv_font_fmt_txt_dsc_t font_dsc = {
 
 /*Initialize a public general font descriptor*/
 #if LVGL_VERSION_MAJOR >= 8
-const lv_font_t ui_font_iconfont30 = {
+const lv_font_t ui_font_MPiconfont30 = {
 #else
-lv_font_t ui_font_iconfont30 = {
+lv_font_t ui_font_MPiconfont30 = {
 #endif
     .get_glyph_dsc = lv_font_get_glyph_dsc_fmt_txt,    /*Function pointer to get glyph's data*/
     .get_glyph_bitmap = lv_font_get_bitmap_fmt_txt,    /*Function pointer to get glyph's bitmap*/
@@ -645,5 +645,5 @@ lv_font_t ui_font_iconfont30 = {
 
 
 
-#endif /*#if UI_FONT_ICONFONT30*/
+#endif /*#if UI_FONT_MPICONFONT30*/
 

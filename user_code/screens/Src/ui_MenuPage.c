@@ -3,7 +3,15 @@
 // LVGL version: 9.2.2
 // Project name: MenuPage
 
-#include "../ui.h"
+#include "ui_MenuPage.h"
+#include "ui_EnvironmentPage.h"
+#include "ui_HeartRatePage.h"
+#include "ui_SpO2MeasurePage.h"
+#include "ui_CalendarPage.h"
+#include "ui_TimerPage.h"
+#include "ui_CompassPage.h"
+#include "ui_SettingMenuPage.h"
+#include "ui_AboutPage.h"
 
 lv_obj_t * ui_MenuPage = NULL;
 lv_obj_t * ui_MenuEnvPanel = NULL;
@@ -50,7 +58,100 @@ lv_obj_t * ui_MenuAboutPanel = NULL;
 lv_obj_t * ui_MenuAboutLabel = NULL;
 lv_obj_t * ui_MenuAboutButton = NULL;
 lv_obj_t * ui_AboutIconLabel = NULL;
+
 // event funtions
+
+static void env_panel_event_cb(lv_event_t * e)
+{
+	lv_event_code_t event_code = lv_event_get_code(e); // 获取事件
+	lv_obj_t * target = lv_event_get_target(e);
+	
+	if(event_code == LV_EVENT_CLICKED)
+	{
+		page_load(&page_env);
+	}
+}
+
+static void hr_panel_event_cb(lv_event_t * e)
+{
+	lv_event_code_t event_code = lv_event_get_code(e);     //获取触发事件类型
+	lv_obj_t * target = lv_event_get_target(e);				//获取触发事件的对象(控件)
+	
+	if(event_code == LV_EVENT_CLICKED)
+	{
+		page_load(&page_hr);
+	}
+}
+
+static void o2_panel_event_cb(lv_event_t * e)
+{
+	lv_event_code_t event_code = lv_event_get_code(e);     //获取触发事件类型
+	lv_obj_t * target = lv_event_get_target(e);				//获取触发事件的对象(控件)
+	
+	if(event_code == LV_EVENT_CLICKED)
+	{
+		page_load(&page_SpO2);
+	}
+}
+
+
+static void calendar_panel_event_cb(lv_event_t * e)
+{
+	lv_event_code_t event_code = lv_event_get_code(e);     //获取触发事件类型
+	lv_obj_t * target = lv_event_get_target(e);				//获取触发事件的对象(控件)
+	
+	if(event_code == LV_EVENT_CLICKED)
+	{
+		page_load(&page_calendar);
+	}
+}
+
+
+
+static void timer_panel_event_cb(lv_event_t * e)
+{
+	lv_event_code_t event_code = lv_event_get_code(e);     //获取触发事件类型
+	lv_obj_t * target = lv_event_get_target(e);				//获取触发事件的对象(控件)
+	
+	if(event_code == LV_EVENT_CLICKED)
+	{
+		page_load(&page_timer);
+	}
+}
+
+static void compass_panel_event_cb(lv_event_t * e)
+{
+	lv_event_code_t event_code = lv_event_get_code(e);     //获取触发事件类型
+	lv_obj_t * target = lv_event_get_target(e);				//获取触发事件的对象(控件)
+	
+	if(event_code == LV_EVENT_CLICKED)
+	{
+		page_load(&page_compass);
+	}
+}
+
+static void setting_panel_event_cb(lv_event_t * e)
+{
+    lv_event_code_t event_code = lv_event_get_code(e);     //获取触发事件类型
+    lv_obj_t * target = lv_event_get_target(e);				//获取触发事件的对象(控件)
+    
+    if(event_code == LV_EVENT_CLICKED)
+    {
+        page_load(&page_setting_menu);
+    }
+}
+
+static void about_panel_event_cb(lv_event_t * e)
+{
+    lv_event_code_t event_code = lv_event_get_code(e);     //获取触发事件类型
+    lv_obj_t * target = lv_event_get_target(e);				//获取触发事件的对象(控件)
+    
+    if(event_code == LV_EVENT_CLICKED)
+    {
+        page_load(&page_about);
+    }
+}
+
 
 // build funtions
 
@@ -59,8 +160,6 @@ void ui_MenuPage_screen_init(void)
     ui_MenuPage = lv_obj_create(NULL);
     lv_obj_set_flex_flow(ui_MenuPage, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_flex_align(ui_MenuPage, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
-    lv_obj_set_style_bg_color(ui_MenuPage, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuPage, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuEnvPanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuEnvPanel, 240);
@@ -71,9 +170,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuEnvPanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuEnvPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuEnvPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuEnvPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuEnvPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuEnvPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuEnvPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuEnvPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuEnvPanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuEnvPanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -101,7 +200,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_EnvIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_EnvIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_EnvIconLabel, "");
-    lv_obj_set_style_text_font(ui_EnvIconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_EnvIconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuHeartRatePanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuHeartRatePanel, 240);
@@ -112,9 +211,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuHeartRatePanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuHeartRatePanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuHeartRatePanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuHeartRatePanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuHeartRatePanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuHeartRatePanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuHeartRatePanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuHeartRatePanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuHeartRatePanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuHeartRatePanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -142,7 +241,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_HeartRateIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_HeartRateIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_HeartRateIconLabel, "");
-    lv_obj_set_style_text_font(ui_HeartRateIconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_HeartRateIconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuSportPanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuSportPanel, 240);
@@ -153,9 +252,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuSportPanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuSportPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuSportPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuSportPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuSportPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuSportPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuSportPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuSportPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuSportPanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuSportPanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -183,7 +282,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_SportIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_SportIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_SportIconLabel, "");
-    lv_obj_set_style_text_font(ui_SportIconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_SportIconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuO2Panel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuO2Panel, 240);
@@ -194,9 +293,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuO2Panel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuO2Panel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuO2Panel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuO2Panel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuO2Panel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuO2Panel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuO2Panel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuO2Panel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuO2Panel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuO2Panel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -224,7 +323,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_O2IconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_O2IconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_O2IconLabel, "");
-    lv_obj_set_style_text_font(ui_O2IconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_O2IconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuCalendarPanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuCalendarPanel, 240);
@@ -235,9 +334,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuCalendarPanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuCalendarPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuCalendarPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuCalendarPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuCalendarPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuCalendarPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuCalendarPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuCalendarPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuCalendarPanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuCalendarPanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -265,7 +364,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_CalendarIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_CalendarIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_CalendarIconLabel, "");
-    lv_obj_set_style_text_font(ui_CalendarIconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_CalendarIconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuTimPanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuTimPanel, 240);
@@ -276,9 +375,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuTimPanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuTimPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuTimPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuTimPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuTimPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuTimPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuTimPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuTimPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuTimPanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuTimPanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -306,7 +405,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_TimIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_TimIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_TimIconLabel, "");
-    lv_obj_set_style_text_font(ui_TimIconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_TimIconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuCompassPanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuCompassPanel, 240);
@@ -317,9 +416,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuCompassPanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuCompassPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuCompassPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuCompassPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuCompassPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuCompassPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuCompassPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuCompassPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuCompassPanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuCompassPanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -347,7 +446,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_CompassIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_CompassIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_CompassIconLabel, "");
-    lv_obj_set_style_text_font(ui_CompassIconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_CompassIconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuGamePanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuGamePanel, 240);
@@ -358,9 +457,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuGamePanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuGamePanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuGamePanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuGamePanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuGamePanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuGamePanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuGamePanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuGamePanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuGamePanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuGamePanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -388,7 +487,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_GameIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_GameIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_GameIconLabel, "");
-    lv_obj_set_style_text_font(ui_GameIconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_GameIconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuCalculatorPanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuCalculatorPanel, 240);
@@ -399,9 +498,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuCalculatorPanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuCalculatorPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuCalculatorPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuCalculatorPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuCalculatorPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuCalculatorPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuCalculatorPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuCalculatorPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuCalculatorPanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuCalculatorPanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -429,7 +528,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_CalculatorIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_CalculatorIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_CalculatorIconLabel, "");
-    lv_obj_set_style_text_font(ui_CalculatorIconLabel, &ui_font_iconfont25, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_CalculatorIconLabel, &ui_font_MPiconfont25, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuSettingPanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuSettingPanel, 240);
@@ -440,9 +539,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuSettingPanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuSettingPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuSettingPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuSettingPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuSettingPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuSettingPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuSettingPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuSettingPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuSettingPanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuSettingPanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -470,7 +569,7 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_SettingIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_SettingIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_SettingIconLabel, "");
-    lv_obj_set_style_text_font(ui_SettingIconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_SettingIconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_MenuAboutPanel = lv_obj_create(ui_MenuPage);
     lv_obj_set_width(ui_MenuAboutPanel, 240);
@@ -481,9 +580,9 @@ void ui_MenuPage_screen_init(void)
     lv_obj_remove_flag(ui_MenuAboutPanel, LV_OBJ_FLAG_SCROLLABLE);      /// Flags
     lv_obj_set_style_radius(ui_MenuAboutPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuAboutPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_bg_opa(ui_MenuAboutPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_opa(ui_MenuAboutPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_border_color(ui_MenuAboutPanel, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_border_opa(ui_MenuAboutPanel, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_border_opa(ui_MenuAboutPanel, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_bg_color(ui_MenuAboutPanel, lv_color_hex(0x808080), LV_PART_MAIN | LV_STATE_PRESSED);
     lv_obj_set_style_bg_opa(ui_MenuAboutPanel, 255, LV_PART_MAIN | LV_STATE_PRESSED);
 
@@ -511,8 +610,17 @@ void ui_MenuPage_screen_init(void)
     lv_obj_set_height(ui_AboutIconLabel, LV_SIZE_CONTENT);    /// 1
     lv_obj_set_align(ui_AboutIconLabel, LV_ALIGN_CENTER);
     lv_label_set_text(ui_AboutIconLabel, "");
-    lv_obj_set_style_text_font(ui_AboutIconLabel, &ui_font_iconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
-
+    lv_obj_set_style_text_font(ui_AboutIconLabel, &ui_font_MPiconfont30, LV_PART_MAIN | LV_STATE_DEFAULT);
+		
+	lv_obj_add_event_cb(ui_MenuEnvPanel,env_panel_event_cb, LV_EVENT_CLICKED, NULL); // EnvPanel点击回调函数
+	lv_obj_add_event_cb(ui_MenuHeartRatePanel,hr_panel_event_cb, LV_EVENT_CLICKED, NULL); //HeartRatePanel点击回调函数
+	lv_obj_add_event_cb(ui_MenuO2Panel,o2_panel_event_cb, LV_EVENT_CLICKED, NULL); // SpO2Panel点击回调函数
+	lv_obj_add_event_cb(ui_MenuCalendarPanel,calendar_panel_event_cb, LV_EVENT_CLICKED, NULL); //CalendarPanel点击回调函数
+	lv_obj_add_event_cb(ui_MenuTimPanel,timer_panel_event_cb, LV_EVENT_CLICKED, NULL); // TimPanel点击回调函数
+	lv_obj_add_event_cb(ui_MenuCompassPanel,compass_panel_event_cb, LV_EVENT_CLICKED, NULL); // CompassPanel点击回调函数
+    lv_obj_add_event_cb(ui_MenuSettingPanel,setting_panel_event_cb, LV_EVENT_CLICKED, NULL); // SettingPanel点击回调函数
+    lv_obj_add_event_cb(ui_MenuAboutPanel,about_panel_event_cb, LV_EVENT_CLICKED, NULL); // SettingPanel点击回调函数
+		
 }
 
 void ui_MenuPage_screen_destroy(void)
@@ -567,3 +675,35 @@ void ui_MenuPage_screen_destroy(void)
     ui_AboutIconLabel = NULL;
 
 }
+
+
+static void menu_page_init()
+{
+	ui_MenuPage_screen_init();
+	
+}
+
+static void menu_page_deinit()
+{
+	ui_MenuPage_screen_destroy();
+}
+
+static void menu_page_resume() 
+{
+    // 保留：页面切换回来时刷新显示内容、重启动画、恢复定时器等。
+}
+
+
+static void menu_page_pause()
+{
+	  // 保留：页面切换离开时暂停动画、停止定时器、保存页面状态等。
+}
+
+page_t page_menu = 
+{
+	.page_obj = &ui_MenuPage,
+	.init = menu_page_init,
+	.deinit = menu_page_deinit,
+	.resume = menu_page_resume,
+	.pause = menu_page_pause,
+};

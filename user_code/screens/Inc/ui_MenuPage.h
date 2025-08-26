@@ -10,6 +10,8 @@
 extern "C" {
 #endif
 
+#include "../../ui.h"
+
 // SCREEN: ui_MenuPage
 extern void ui_MenuPage_screen_init(void);
 extern void ui_MenuPage_screen_destroy(void);
@@ -59,6 +61,8 @@ extern lv_obj_t * ui_MenuAboutLabel;
 extern lv_obj_t * ui_MenuAboutButton;
 extern lv_obj_t * ui_AboutIconLabel;
 // CUSTOM VARIABLES
+
+extern page_t page_menu; // 菜单页面对象
 
 #ifdef __cplusplus
 } /*extern "C"*/
