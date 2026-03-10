@@ -158,7 +158,7 @@ page_t page_screen_off_time_set =
 {
 	.page_obj = &ui_SOffTimeSetPage,
 	.init = screen_off_time_set_page_init,
-	.deinit = screen_off_time_set_page_init,
-	.resume = screen_off_time_set_page_init,
-	.pause = screen_off_time_set_page_init,
+	.deinit = screen_off_time_set_page_deinit,
+	.resume = screen_off_time_set_page_resume,
+	.pause = screen_off_time_set_page_pause,
 };
